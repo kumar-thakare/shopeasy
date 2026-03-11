@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Order Notification</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; margin: 0; padding: 20px; }
+        .container { max-width: 600px; margin: 0 auto; background-color: #ffffff; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .header { background-color: #035ff4; color: white; padding: 20px; text-align: center; border-radius: 10px 10px 0 0; margin: -30px -30px 20px -30px; }
+        .header h1 { margin: 0; font-size: 24px; }
+        .order-info { background-color: #f9f9f9; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+        .order-info h2 { margin-top: 0; color: #333; font-size: 18px; }
+        .shipping-address { margin-bottom: 20px; }
+        .shipping-address h3 { color: #333; border-bottom: 2px solid #035ff4; padding-bottom: 10px; }
+        .order-items { margin-bottom: 20px; }
+        .order-items h3 { color: #333; border-bottom: 2px solid #035ff4; padding-bottom: 10px; }
+        .order-items pre { background-color: #f9f9f9; padding: 15px; border-radius: 5px; white-space: pre-wrap; font-family: sans-serif; }
+        .totals { background-color: #f9f9f9; padding: 15px; border-radius: 5px; margin-top: 20px; }
+        .total-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 16px; }
+        .grand-total { font-size: 20px; font-weight: bold; color: #035ff4; border-top: 2px solid #ddd; padding-top: 10px; margin-top: 10px; }
+        .footer { text-align: center; margin-top: 30px; color: #888; font-size: 14px; }
+        .customer-details { margin-bottom: 20px; }
+        .customer-details h3 { color: #333; border-bottom: 2px solid #ff9800; padding-bottom: 10px; }
+        .info-row { display: flex; justify-content: space-between; margin-bottom: 8px; }
+        .info-label { font-weight: bold; color: #555; }
+        .info-value { color: #333; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✅ New Order Received!</h1>
+        </div>
+        
+        <div class="customer-details">
+            <h3>👤 Customer Details</h3>
+            <div class="info-row">
+                <span class="info-label">Name:</span>
+                <span class="info-value">{{customer_name}}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Email:</span>
+                <span class="info-value">{{customer_email}}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Phone:</span>
+                <span class="info-value">{{customer_phone}}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Shipping Address:</span>
+                <span class="info-value">{{customer_address}}</span>
+            </div>
+        </div>
+        
+        <div class="order-info">
+            <h2>Order #{{order_id}}</h2>
+            <p>New order received - Please process this order</p>
+        </div>
+        
+        <div class="order-items">
+            <h3>🛒 Order Items</h3>
+            <pre>{{order_items}}</pre>
+        </div>
+        
+        <div class="totals">
+            <div class="total-row">
+                <span>Subtotal:</span>
+                <span>₹{{subtotal}}</span>
+            </div>
+            <div class="total-row">
+                <span>Delivery Charges:</span>
+                <span>₹{{delivery_charge}}</span>
+            </div>
+            <div class="total-row grand-total">
+                <span>Total:</span>
+                <span>₹{{total}}</span>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Order from ShopEasy!</p>
+            <p>Please confirm before processing the parcel!</p>
+        </div>
+    </div>
+</body>
+</html>
